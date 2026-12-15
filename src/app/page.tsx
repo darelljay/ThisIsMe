@@ -52,7 +52,7 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#030712] text-slate-100 overflow-x-hidden selection:bg-cyan-500/30 selection:text-cyan-200">
+    <main className="relative min-h-screen bg-[#030712] text-slate-100 overflow-x-clip selection:bg-cyan-500/30 selection:text-cyan-200">
       {/* 3D WebGL Space Canvas */}
       <CosmicCanvas
         scrollProgress={scrollProgress}

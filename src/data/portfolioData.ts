@@ -1,47 +1,20 @@
-export interface ProjectMetric {
-  label: string;
-  value: string;
-  desc: string;
-}
+import {
+  Project,
+  type ProjectDataProps,
+  type ProjectItem,
+  type ProjectMetric,
+  type DetailedFeature,
+  type CategorizedTech,
+} from "../models/Project";
 
-export interface DetailedFeature {
-  title: string;
-  subtitle: string;
-  description: string;
-  troubleshooting: string;
-  imagePlaceholderText: string;
-}
-
-export interface CategorizedTech {
-  category: string;
-  items: string[];
-}
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  tag: string;
-  period: string;
-  color: string;
-  githubUrl: string;
-  liveDemoUrl?: string;
-  oneLineSummary: string;
-  overview: string;
-  problemAndMotivation: string;
-  userScenario: string;
-  myRole: string;
-  roleTitle: string;
-  contributions: string[];
-  techStack: string[];
-  techStackCategorized: CategorizedTech[];
-  keyFeatures: string[];
-  featuresDetailed: DetailedFeature[];
-  whatILearned: string;
-  architectureDesc: string;
-  metrics: ProjectMetric[];
-  outcomes: string[];
-}
+export {
+  Project,
+  type ProjectDataProps,
+  type ProjectItem,
+  type ProjectMetric,
+  type DetailedFeature,
+  type CategorizedTech,
+};
 
 export interface CoreValue {
   id: string;
@@ -138,7 +111,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
   },
 ];
 
-export const PROJECTS: ProjectItem[] = [
+const RAW_PROJECTS: ProjectDataProps[] = [
   {
     id: "waste-classification",
     title: "AI 기반 쓰레기 분류 시스템",
@@ -627,16 +600,20 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export function getProjectById(id: string): ProjectItem | undefined {
+export const PROJECTS: readonly Project[] = RAW_PROJECTS.map(
+  (item) => new Project(item)
+);
+
+export function getProjectById(id: string): Project | undefined {
   return PROJECTS.find((p) => p.id === id);
 }
 
 // Fallback dummy project generator for any arbitrary or newly added ID
-export function getProjectWithFallback(id: string): ProjectItem {
+export function getProjectWithFallback(id: string): Project {
   const found = getProjectById(id);
   if (found) return found;
 
-  return {
+  return new Project({
     id,
     title: "Project " + id.toUpperCase(),
     subtitle: "High-Performance Backend & Cloud Engineering Case Study",
@@ -715,5 +692,5 @@ export function getProjectWithFallback(id: string): ProjectItem {
       "고성능 데이터 처리와 실시간 모니터링 체계 완비",
       "코드 재사용성과 테스트 커버리지를 고려한 모듈형 구조 정립",
     ],
-  };
+  });
 }

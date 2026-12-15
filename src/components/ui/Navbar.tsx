@@ -9,7 +9,7 @@ export default function Navbar() {
   const [soundOn, setSoundOn] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-6 py-4 flex items-center justify-between pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 py-4 flex items-center justify-between pointer-events-none bg-gradient-to-b from-[#030712]/90 via-[#030712]/50 to-transparent">
       {/* Brand Identity */}
       <div className="flex items-center gap-3 pointer-events-auto">
         <div className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
@@ -39,12 +39,12 @@ export default function Navbar() {
           {soundOn ? (
             <>
               <Volume2 className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
-              <span className="text-sky-300">AUDIO: ON</span>
+              <span className="hidden sm:inline text-sky-300">AUDIO: ON</span>
             </>
           ) : (
             <>
               <VolumeX className="w-3.5 h-3.5 text-slate-400" />
-              <span>AUDIO: MUTED</span>
+              <span className="hidden sm:inline">AUDIO: MUTED</span>
             </>
           )}
         </button>

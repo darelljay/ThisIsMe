@@ -34,8 +34,7 @@ export class PortfolioService {
     if (found) return found;
 
     // Use fallback dummy generator if id is not found
-    const fallbackRaw = getProjectWithFallback(id);
-    return new Project(fallbackRaw);
+    return getProjectWithFallback(id);
   }
 
   public getAllProjectIds(): readonly string[] {

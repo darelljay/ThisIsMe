@@ -11,8 +11,7 @@ export class StaticProjectRepository implements IProjectRepository {
 
   constructor() {
     this.projectEntities = new Map<string, Project>();
-    for (const rawProj of PROJECTS) {
-      const entity = new Project(rawProj);
+    for (const entity of PROJECTS) {
       this.projectEntities.set(entity.id, entity);
     }
   }

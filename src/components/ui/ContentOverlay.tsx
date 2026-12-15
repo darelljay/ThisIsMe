@@ -43,11 +43,11 @@ export default function ContentOverlay() {
   };
 
   return (
-    <div className="relative z-10 w-full max-w-5xl mx-auto px-6 py-28 pointer-events-none select-none">
+    <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:pr-44 xl:pr-6 pt-20 pb-28 pointer-events-none select-none">
       {/* ─────────────────────────────────────────────────────────────
           CHAPTER 1: HERO // IGNITION
       ───────────────────────────────────────────────────────────── */}
-      <section id="hero" className="min-h-screen flex flex-col justify-center items-start">
+      <section id="hero" className="min-h-[85vh] flex flex-col justify-center items-start">
         <div className="glass-panel p-6 sm:p-10 rounded-2xl max-w-2xl border-sky-500/20 shadow-[0_0_50px_rgba(56,189,248,0.1)] pointer-events-auto select-text backdrop-blur-xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-400 text-xs font-mono mb-4">
             <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping" />

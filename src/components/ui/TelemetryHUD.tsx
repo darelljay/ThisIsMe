@@ -11,7 +11,7 @@ export default function TelemetryHUD({ scrollProgress }: TelemetryHUDProps) {
   const currentDepth = (scrollProgress * 135).toFixed(1);
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 z-40 px-6 py-3.5 flex items-end justify-between pointer-events-none text-xs font-mono">
+    <footer className="fixed bottom-0 left-0 right-0 z-40 px-4 sm:px-6 py-3.5 flex items-end justify-between pointer-events-none text-xs font-mono bg-gradient-to-t from-[#030712]/90 via-[#030712]/50 to-transparent">
       {/* Left Telemetry Data */}
       <div className="flex flex-col gap-1 text-slate-400">
         <div className="flex items-center gap-2">

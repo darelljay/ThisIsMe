@@ -14,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko" className="dark h-full antialiased">
-      <body className="min-h-full bg-[#030712] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 font-sans overflow-x-hidden">
+      <body className="min-h-full bg-[#030712] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 font-sans overflow-x-clip">
         {children}
       </body>
     </html>

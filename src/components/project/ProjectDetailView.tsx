@@ -24,7 +24,7 @@ interface ProjectDetailViewProps {
 
 export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
   return (
-    <div className="relative min-h-screen bg-[#030712] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden font-sans">
+    <div className="relative min-h-screen bg-[#030712] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-clip font-sans">
       {/* Background Ambient Cosmos Glow */}
       <div
         className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-[140px] opacity-15 pointer-events-none -z-10"
